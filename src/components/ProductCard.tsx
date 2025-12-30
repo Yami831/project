@@ -1,48 +1,58 @@
-import { Star } from 'lucide-react'
-import { Link } from '@tanstack/react-router'
-import { Card, CardContent } from '@/components/ui/card'
+import { Heart, ShoppingCart } from "lucide-react"
+import type { Product } from "@/api/product"
 
-export function ProductCard({ product }: { product: any }) {
+interface ProductCardProps {
+  product: Product
+  onAddToCart: (product: Product) => void
+  onToggleWishlist: (product: Product) => void
+  isWishlisted: boolean
+}
+
+export function ProductCard({
+  product,
+  onAddToCart,
+  onToggleWishlist,
+  isWishlisted
+}: ProductCardProps) {
   return (
-    <Link
-      to="/product/$productId"
-      params={{ productId: product.id }}
-    >
-      <Card className="hover:shadow-lg transition cursor-pointer">
-        <CardContent className="p-4">
-          <img
-            src={product.image}
-            alt={product.title}
-            className="h-48 w-full object-contain"
-          />
+    <div className="relative bg-white border rounded-xl p-4">
+      {/* Wishlist */}
+      <button
+        onClick={() => onToggleWishlist(product)}
+        className="absolute top-3 right-3"
+      >
+        <Heart
+          className={`h-5 w-5 ${
+            isWishlisted
+              ? "fill-black text-black"
+              : "text-gray-400"
+          }`}
+        />
+      </button>
 
-          <p className="mt-2 text-xs text-muted-foreground">
-            {product.category}
-          </p>
+      <img
+        src={product.image}
+        alt={product.title}
+        className="h-40 mx-auto object-contain mb-3"
+      />
 
-          <h3 className="text-sm font-medium line-clamp-2">
-            {product.title}
-          </h3>
+      <p className="text-sm font-medium line-clamp-2">
+        {product.title}
+      </p>
 
-          <div className="flex items-center gap-1 mt-1">
-            {Array(5).fill(0).map((_, i) => (
-              <Star
-                key={i}
-                className={`w-4 h-4 ${
-                  i < Math.round(product.rating.rate)
-                    ? 'fill-yellow-400 stroke-yellow-400'
-                    : 'stroke-gray-300'
-                }`}
-              />
-            ))}
-            <span className="text-xs text-muted-foreground">
-              ({product.rating.count})
-            </span>
-          </div>
+      <p className="mt-1 font-semibold">${product.price}</p>
 
-          <p className="font-bold mt-2">${product.price}</p>
-        </CardContent>
-      </Card>
-    </Link>
+      <p className="text-xs text-gray-500 mt-1">
+        ⭐ {product.rating.rate}
+      </p>
+
+      <button
+        onClick={() => onAddToCart(product)}
+        className="mt-3 w-full bg-black text-white py-2 rounded-lg flex items-center justify-center gap-2 text-sm"
+      >
+        <ShoppingCart size={16} />
+        Add to Cart
+      </button>
+    </div>
   )
 }
