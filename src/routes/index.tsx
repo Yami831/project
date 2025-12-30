@@ -187,12 +187,12 @@ function Home() {
               onChange={e => setSortBy(e.target.value)}
             >
               <option value="default">Default</option>
-              <option value="price-low">Price: Low → High</option>
-              <option value="price-high">Price: High → Low</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
               <option value="rating-high">
-                Rating: High → Low
+                Rating: High to Low
               </option>
-              <option value="name-asc">Name: A → Z</option>
+              <option value="name-asc">Name: A to Z</option>
             </select>
           </div>
 
